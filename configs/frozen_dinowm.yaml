@@ -1,0 +1,45 @@
+# Frozen Hyperparameter Configuration for Frozen Foundation Encoder DINO-WM (41.55M)
+# Matches Paper Section 3, Algorithm 1-2, and Appendix Table 7.
+backbone_family: frozen_dinowm
+subspace:
+  rank_r: 8
+  deflation_lambda_0: 0.01
+cbr:
+  bottleneck_rank_dr: 48
+  hidden_dim: 256
+  dropout: 0.05
+  zero_init_output: true
+  huber_delta: 0.5
+  lambda_c: 0.5
+  lambda_p: 0.5
+  lambda_f: 2.0
+  lambda_t: 0.80
+  protect_deadzone_quantile: 0.85
+  steps: 600
+  batch_size: 16
+  lr: 0.0003
+  weight_decay: 0.001
+pguc:
+  ensemble_size: 3
+  hidden_dim: 128
+  diff_bottleneck: 64
+  dropout: 0.15
+  tie_margin_eta: 0.03
+  ranking_scale_gamma: 8.0
+  val_split_ratio: 0.20
+  steps: 700
+  batch_size: 48
+  lr: 0.0008
+  weight_decay: 0.01
+csc:
+  shortlist_size_k: 8
+  nominal_risk_alpha: 0.10
+  calibration_episodes_n: 100
+planner:
+  horizon_blocks_h: 5
+  frameskip_f: 5
+  cem_candidates: 64
+  cem_iterations: 10
+  cem_elites_topk: 12
+  late_stage_fraction: 0.20
+  eval_budgets: [50, 25]

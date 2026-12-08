@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+checkpoints/
+data/
+results/live_*/
+*.egg-info/
